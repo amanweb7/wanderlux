@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WanderLux Travels - Your Journey Begins Here</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #2563eb;
+        --secondary-color: #1e40af;
+        --accent-color: #f59e0b;
+        --text-dark: #1f2937;
+        --text-light: #6b7280;
+        --bg-light: #f9fafb;
+        --white: #ffffff;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+
+      /* Header & Navigation */
+      header {
+        background: var(--white);
+        box-shadow: var(--shadow);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary-color);
+      }
+
+      .logo i {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .mobile-menu {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--primary-color);
+      }
+
+      /* Hero Section */
+      .hero {
+        margin-top: 80px;
+        height: 600px;
+        background:
+          linear-gradient(
+            135deg,
+            rgba(37, 99, 235, 0.9),
+            rgba(30, 64, 175, 0.8)
+          ),
+          url("images/hero-travel.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--white);
+        position: relative;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        padding: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        animation: fadeInUp 1s ease 0.2s backwards;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 1s ease 0.4s backwards;
+      }
+
+      .btn {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: var(--accent-color);
+        color: var(--white);
+      }
+
+      .btn-primary:hover {
+        background: #d97706;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-secondary {
+        background: var(--white);
+        color: var(--primary-color);
+      }
+
+      .btn-secondary:hover {
+        background: var(--bg-light);
+        transform: translateY(-2px);
+      }
+
+      /* Section Styles */
+      section {
+        padding: 4rem 2rem;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+      }
+
+      .section-subtitle {
+        text-align: center;
+        color: var(--text-light);
+        margin-bottom: 3rem;
+        font-size: 1.1rem;
+      }
+
+      /* Tour Types */
+      .tour-types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .tour-type {
+        text-align: center;
+        padding: 2rem;
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .tour-type:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .tour-type i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .tour-type h3 {
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+      }
+
+      /* Package Cards */
+      .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .package-card {
+        background: var(--white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .package-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .package-image {
+        height: 250px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .package-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: var(--accent-color);
+        color: var(--white);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .package-content {
+        padding: 1.5rem;
+      }
+
+      .package-content h3 {
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+      }
+
+      .package-meta {
+        display: flex;
+        gap: 1.5rem;
+        margin: 1rem 0;
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      .package-meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .package-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary-color);
+        margin: 1rem 0;
+      }
+
+      .package-price span {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        font-weight: normal;
+      }
+
+      /* Why Choose Us */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature {
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .feature i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .feature h3 {
+        margin-bottom: 0.5rem;
+      }
+
+      /* Testimonials */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .testimonial {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .testimonial-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .testimonial-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--accent-color)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      .testimonial-info h4 {
+        margin-bottom: 0.2rem;
+      }
+
+      .stars {
+        color: var(--accent-color);
+      }
+
+      /* About Section */
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-image {
+        height: 400px;
+        background:
+          linear-gradient(
+            135deg,
+            rgba(37, 99, 235, 0.2),
+            rgba(245, 158, 11, 0.2)
+          ),
+          url("images/about-travel-agency.jpg");
+        background-size: cover;
+        border-radius: 12px;
+      }
+
+      .trust-elements {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .trust-element {
+        text-align: center;
+      }
+
+      .trust-element .number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--primary-color);
+      }
+
+      /* Services */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .service-card {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: transform 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .service-card i {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      /* Contact Section */
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .contact-item i {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        margin-top: 0.2rem;
+      }
+
+      .contact-form {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: inherit;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--text-dark);
+        color: var(--white);
+        padding: 3rem 2rem 1rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3 {
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-section a {
+        color: #d1d5db;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-section a:hover {
+        color: var(--accent-color);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .social-links a {
+        width: 40px;
+        height: 40px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s;
+      }
+
+      .social-links a:hover {
+        background: var(--accent-color);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid #374151;
+        color: #9ca3af;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          position: fixed;
+          left: -100%;
+          top: 80px;
+          flex-direction: column;
+          background: var(--white);
+          width: 100%;
+          padding: 2rem;
+          box-shadow: var(--shadow);
+          transition: left 0.3s;
+        }
+
+        .nav-links.active {
+          left: 0;
+        }
+
+        .mobile-menu {
+          display: block;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .about-content,
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+
+        .cta-buttons {
+          flex-direction: column;
+        }
+
+        .trust-elements {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .packages-grid,
+        .features-grid,
+        .services-grid,
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .tour-types {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Utility Classes */
+      .bg-light {
+        background: var(--bg-light);
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <div class="logo">
+          <i class="fas fa-plane-departure"></i>
+          <span>WanderLux Travels</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu" id="mobileMenu">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Discover Your Next Adventure</h1>
+        <p>
+          Explore the world with confidence. Curated experiences, unbeatable
+          prices, lifetime memories.
+        </p>
+        <div class="cta-buttons">
+          <a href="#packages" class="btn btn-primary">Explore Packages</a>
+          <a href="#contact" class="btn btn-secondary">Plan Your Trip</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tour Types -->
+    <section class="bg-light">
+      <div class="container">
+        <h2 class="section-title">Travel Your Way</h2>
+        <p class="section-subtitle">
+          Choose from our specialized tour categories
+        </p>
+        <div class="tour-types">
+          <div class="tour-type">
+            <i class="fas fa-flag"></i>
+            <h3>Domestic Tours</h3>
+            <p>Explore incredible India</p>
+          </div>
+          <div class="tour-type">
+            <i class="fas fa-globe-asia"></i>
+            <h3>International</h3>
+            <p>Discover the world</p>
+          </div>
+          <div class="tour-type">
+            <i class="fas fa-heart"></i>
+            <h3>Honeymoon</h3>
+            <p>Romantic getaways</p>
+          </div>
+          <div class="tour-type">
+            <i class="fas fa-hiking"></i>
+            <h3>Adventure</h3>
+            <p>Thrill seekers paradise</p>
+          </div>
+          <div class="tour-type">
+            <i class="fas fa-users"></i>
+            <h3>Group Tours</h3>
+            <p>Travel with friends</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Packages -->
+    <section id="packages">
+      <div class="container">
+        <h2 class="section-title">Featured Tour Packages</h2>
+        <p class="section-subtitle">
+          Handpicked destinations for unforgettable experiences
+        </p>
+        <div class="packages-grid">
+          <div class="package-card">
+            <div
+              class="package-image"
+              style="
+                background:
+                  linear-gradient(
+                    135deg,
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.1)
+                  ),
+                  url(&quot;images/rajasthan-tour.jpg&quot;);
+                background-size: cover;
+              "
+            >
+              <span class="package-badge">Popular</span>
+            </div>
+            <div class="package-content">
+              <h3>Magical Rajasthan</h3>
+              <div class="package-meta">
+                <span><i class="fas fa-calendar"></i> 7 Days</span>
+                <span
+                  ><i class="fas fa-map-marker-alt"></i> Jaipur, Udaipur,
+                  Jodhpur</span
+                >
+              </div>
+              <p>
+                Experience royal palaces, desert safaris, and vibrant culture of
+                India's heritage state.
+              </p>
+              <div class="package-price">₹35,999 <span>per person</span></div>
+              <a href="#contact" class="btn btn-primary" style="width: 100%"
+                >Enquire Now</a
+              >
+            </div>
+          </div>
+
+          <div class="package-card">
+            <div
+              class="package-image"
+              style="
+                background:
+                  linear-gradient(
+                    135deg,
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.1)
+                  ),
+                  url(&quot;images/maldives-tour.jpg&quot;);
+                background-size: cover;
+              "
+            >
+              <span class="package-badge">Honeymoon</span>
+            </div>
+            <div class="package-content">
+              <h3>Maldives Paradise</h3>
+              <div class="package-meta">
+                <span><i class="fas fa-calendar"></i> 5 Days</span>
+                <span
+                  ><i class="fas fa-map-marker-alt"></i> Malé, Resort
+                  Island</span
+                >
+              </div>
+              <p>
+                Overwater villas, pristine beaches, and romantic sunsets in the
+                Indian Ocean.
+              </p>
+              <div class="package-price">₹89,999 <span>per couple</span></div>
+              <a href="#contact" class="btn btn-primary" style="width: 100%"
+                >Enquire Now</a
+              >
+            </div>
+          </div>
+
+          <div class="package-card">
+            <div
+              class="package-image"
+              style="
+                background:
+                  linear-gradient(
+                    135deg,
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.1)
+                  ),
+                  url(&quot;images/himalayan-trek.jpg&quot;);
+                background-size: cover;
+              "
+            >
+              <span class="package-badge">Adventure</span>
+            </div>
+            <div class="package-content">
+              <h3>Himalayan Trek</h3>
+              <div class="package-meta">
+                <span><i class="fas fa-calendar"></i> 10 Days</span>
+                <span
+                  ><i class="fas fa-map-marker-alt"></i> Manali, Leh,
+                  Ladakh</span
+                >
+              </div>
+              <p>
+                High altitude adventure through mountain passes, monasteries,
+                and breathtaking landscapes.
+              </p>
+              <div class="package-price">₹42,999 <span>per person</span></div>
+              <a href="#contact" class="btn btn-primary" style="width: 100%"
+                >Enquire Now</a
+              >
+            </div>
+          </div>
+
+          <div class="package-card">
+            <div
+              class="package-image"
+              style="
+                background:
+                  linear-gradient(
+                    135deg,
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.1)
+                  ),
+                  url(&quot;images/european-explorer.jpg&quot;);
+                background-size: cover;
+              "
+            >
+              <span class="package-badge">Cultural</span>
+            </div>
+            <div class="package-content">
+              <h3>European Explorer</h3>
+              <div class="package-meta">
+                <span><i class="fas fa-calendar"></i> 12 Days</span>
+                <span
+                  ><i class="fas fa-map-marker-alt"></i> Paris, Rome,
+                  Barcelona</span
+                >
+              </div>
+              <p>
+                Iconic landmarks, world-class museums, and culinary delights
+                across three European capitals.
+              </p>
+              <div class="package-price">₹1,45,999 <span>per person</span></div>
+              <a href="#contact" class="btn btn-primary" style="width: 100%"
+                >Enquire Now</a
+              >
+            </div>
+          </div>
+
+          <div class="package-card">
+            <div
+              class="package-image"
+              style="
+                background:
+                  linear-gradient(
+                    135deg,
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.1)
+                  ),
+                  url(&quot;images/kerala-backwaters.jpg&quot;);
+                background-size: cover;
+              "
+            >
+              <span class="package-badge">Group</span>
+            </div>
+            <div class="package-content">
+              <h3>Kerala Backwaters</h3>
+              <div class="package-meta">
+                <span><i class="fas fa-calendar"></i> 6 Days</span>
+                <span
+                  ><i class="fas fa-map-marker-alt"></i> Cochin, Munnar,
+                  Alleppey</span
+                >
+              </div>
+              <p>
+                Houseboat cruises, tea plantations, and serene backwaters in
+                God's Own Country.
+              </p>
+              <div class="package-price">₹28,999 <span>per person</span></div>
+              <a href="#contact" class="btn btn-primary" style="width: 100%"
+                >Enquire Now</a
+              >
+            </div>
+          </div>
+
+          <div class="package-card">
+            <div
+              class="package-image"
+              style="
+                background:
+                  linear-gradient(
+                    135deg,
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.1)
+                  ),
+                  url(&quot;images/japan-cherry-blossom.jpg&quot;);
+                background-size: cover;
+              "
+            >
+              <span class="package-badge">New</span>
+            </div>
+            <div class="package-content">
+              <h3>Japan Cherry Blossom</h3>
+              <div class="package-meta">
+                <span><i class="fas fa-calendar"></i> 8 Days</span>
+                <span
+                  ><i class="fas fa-map-marker-alt"></i> Tokyo, Kyoto,
+                  Osaka</span
+                >
+              </div>
+              <p>
+                Witness spring magic with cherry blossoms, ancient temples, and
+                modern marvels.
+              </p>
+              <div class="package-price">₹1,25,999 <span>per person</span></div>
+              <a href="#contact" class="btn btn-primary" style="width: 100%"
+                >Enquire Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="bg-light">
+      <div class="container">
+        <h2 class="section-title">Why Choose WanderLux?</h2>
+        <p class="section-subtitle">
+          Your trusted travel partner for over a decade
+        </p>
+        <div class="features-grid">
+          <div class="feature">
+            <i class="fas fa-shield-alt"></i>
+            <h3>100% Secure</h3>
+            <p>
+              Safe payment gateways and verified partners ensure worry-free
+              booking
+            </p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-dollar-sign"></i>
+            <h3>Best Prices</h3>
+            <p>
+              Competitive rates with no hidden charges. Get maximum value for
+              your money
+            </p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>Round-the-clock assistance from our dedicated travel experts</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>Custom Itineraries</h3>
+            <p>
+              Personalized travel plans tailored to your preferences and budget
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">What Our Travelers Say</h2>
+        <p class="section-subtitle">Real experiences from real people</p>
+        <div class="testimonials-grid">
+          <div class="testimonial">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">RK</div>
+              <div class="testimonial-info">
+                <h4>Rahul & Priya Kapoor</h4>
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>
+              "Our Maldives honeymoon was absolutely perfect! WanderLux handled
+              every detail beautifully. The resort was stunning, transfers were
+              seamless, and the special candlelight dinner they arranged was
+              unforgettable. Highly recommend!"
+            </p>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">AS</div>
+              <div class="testimonial-info">
+                <h4>Anjali Sharma</h4>
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>
+              "The European tour was a dream come true! Expert guides,
+              comfortable hotels, and perfect planning. WanderLux's attention to
+              detail made our family vacation stress-free and memorable. Worth
+              every penny!"
+            </p>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">VM</div>
+              <div class="testimonial-info">
+                <h4>Vikram Mehta</h4>
+                <div class="stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>
+              "The Himalayan trek was challenging but incredible! Professional
+              guides, well-organized camps, and breathtaking views. WanderLux
+              ensured our safety while delivering the adventure of a lifetime.
+              Will definitely book again!"
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-light">
+      <div class="container">
+        <h2 class="section-title">About WanderLux Travels</h2>
+        <div class="about-content">
+          <div class="about-image"></div>
+          <div>
+            <h3>Your Journey, Our Passion</h3>
+            <p style="margin: 1rem 0">
+              Founded in 2012, WanderLux Travels has been transforming travel
+              dreams into reality for over 12 years. What started as a small
+              family venture has grown into one of India's most trusted travel
+              agencies, serving thousands of satisfied travelers annually.
+            </p>
+            <p style="margin: 1rem 0">
+              We specialize in creating personalized travel experiences that go
+              beyond the ordinary. From romantic honeymoons to thrilling
+              adventures, cultural explorations to relaxing beach getaways, we
+              curate every journey with care and expertise.
+            </p>
+            <p style="margin: 1rem 0">
+              Our team of experienced travel consultants brings deep destination
+              knowledge, industry partnerships, and a genuine passion for
+              travel. We handle every detail—from flights and hotels to visas
+              and local experiences—so you can focus on making memories.
+            </p>
+            <div class="trust-elements">
+              <div class="trust-element">
+                <div class="number">12+</div>
+                <p>Years Experience</p>
+              </div>
+              <div class="trust-element">
+                <div class="number">25K+</div>
+                <p>Happy Travelers</p>
+              </div>
+              <div class="trust-element">
+                <div class="number">150+</div>
+                <p>Destinations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">Complete travel solutions under one roof</p>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fas fa-plane"></i>
+            <h3>Flight Booking</h3>
+            <p>
+              Domestic and international flight tickets at competitive prices
+              with multiple airline options
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-hotel"></i>
+            <h3>Hotel Reservations</h3>
+            <p>
+              Handpicked accommodations from budget stays to luxury resorts
+              worldwide
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-passport"></i>
+            <h3>Visa Assistance</h3>
+            <p>
+              Complete visa processing support with documentation guidance and
+              application tracking
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-route"></i>
+            <h3>Custom Itineraries</h3>
+            <p>
+              Personalized travel plans designed around your interests, budget,
+              and schedule
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-bus"></i>
+            <h3>Transport Services</h3>
+            <p>
+              Airport transfers, car rentals, and private transport for
+              comfortable travel
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-camera"></i>
+            <h3>Tour Packages</h3>
+            <p>
+              All-inclusive group and private tours with expert guides and
+              curated experiences
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-light">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Let's plan your perfect vacation</p>
+        <div class="contact-container">
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <div>
+                <h4>Phone</h4>
+                <p>+91 98765 43210</p>
+                <p>+91 87654 32109</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fab fa-whatsapp"></i>
+              <div>
+                <h4>WhatsApp</h4>
+                <p>+91 98765 43210</p>
+                <a
+                  href="https://wa.me/919876543210"
+                  target="_blank"
+                  style="color: var(--primary-color)"
+                  >Chat with us</a
+                >
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <h4>Email</h4>
+                <p>info@wanderluxtravels.com</p>
+                <p>bookings@wanderluxtravels.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <h4>Office Address</h4>
+                <p>
+                  Shop No. 15, Global Business Hub,<br />
+                  MG Road, Pune - 411001,<br />
+                  Maharashtra, India
+                </p>
+                <a
+                  href="https://maps.google.com/?q=Pune+MG+Road"
+                  target="_blank"
+                  style="color: var(--primary-color)"
+                  >View on Google Maps</a
+                >
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <h4>Business Hours</h4>
+                <p>
+                  Monday - Saturday: 10:00 AM - 7:00 PM<br />
+                  Sunday: 11:00 AM - 5:00 PM
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <h3>Send us a message</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" required />
+              </div>
+              <div class="form-group">
+                <label for="destination">Preferred Destination</label>
+                <input
+                  type="text"
+                  id="destination"
+                  placeholder="e.g., Maldives, Europe, Rajasthan"
+                />
+              </div>
+              <div class="form-group">
+                <label for="message">Your Message *</label>
+                <textarea
+                  id="message"
+                  required
+                  placeholder="Tell us about your travel plans..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                Submit Enquiry
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>WanderLux Travels</h3>
+          <p>
+            Your trusted partner for unforgettable journeys. Explore the world
+            with confidence and comfort.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="LinkedIn"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#packages">Tour Packages</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Popular Tours</h3>
+          <ul>
+            <li><a href="#packages">Domestic Tours</a></li>
+            <li><a href="#packages">International Packages</a></li>
+            <li><a href="#packages">Honeymoon Specials</a></li>
+            <li><a href="#packages">Adventure Tours</a></li>
+            <li><a href="#packages">Group Tours</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <ul>
+            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+            <li><i class="fab fa-whatsapp"></i> +91 98765 43210</li>
+            <li><i class="fas fa-envelope"></i> info@wanderluxtravels.com</li>
+            <li><i class="fas fa-map-marker-alt"></i> Pune, Maharashtra</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 WanderLux Travels. All rights reserved. | Designed with
+          <i class="fas fa-heart" style="color: #f59e0b"></i> for travelers
+        </p>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // Mobile Menu Toggle
+      const mobileMenu = document.getElementById("mobileMenu");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileMenu.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        const icon = mobileMenu.querySelector("i");
+        icon.classList.toggle("fa-bars");
+        icon.classList.toggle("fa-times");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+          const icon = mobileMenu.querySelector("i");
+          icon.classList.add("fa-bars");
+          icon.classList.remove("fa-times");
+        });
+      });
+
+      // Smooth Scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const offset = 80;
+            const targetPosition = target.offsetTop - offset;
+            window.scrollTo({
+              top: targetPosition,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Contact Form Handling
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
+          const phone = document.getElementById("phone").value;
+          const destination = document.getElementById("destination").value;
+          const message = document.getElementById("message").value;
+
+          // Create WhatsApp message
+          const whatsappMessage = `*New Travel Enquiry*%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Phone:* ${phone}%0A*Destination:* ${destination}%0A*Message:* ${message}`;
+
+          // Open WhatsApp
+          window.open(
+            `https://wa.me/919876543210?text=${whatsappMessage}`,
+            "_blank",
+          );
+
+          // Show success message
+          alert(
+            "Thank you! Your enquiry has been sent. We will contact you shortly.",
+          );
+
+          // Reset form
+          this.reset();
+        });
+
+      // Animate on Scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Observe elements for animation
+      document
+        .querySelectorAll(
+          ".package-card, .feature, .testimonial, .service-card",
+        )
+        .forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(20px)";
+          el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          observer.observe(el);
+        });
+
+      // Add active state to navigation based on scroll
+      window.addEventListener("scroll", () => {
+        const sections = document.querySelectorAll("section[id]");
+        const scrollY = window.pageYOffset;
+
+        sections.forEach((section) => {
+          const sectionHeight = section.offsetHeight;
+          const sectionTop = section.offsetTop - 100;
+          const sectionId = section.getAttribute("id");
+          const navLink = document.querySelector(
+            `.nav-links a[href="#${sectionId}"]`,
+          );
+
+          if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+            document.querySelectorAll(".nav-links a").forEach((link) => {
+              link.style.color = "";
+            });
+            if (navLink) {
+              navLink.style.color = "var(--primary-color)";
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
